@@ -1,6 +1,6 @@
 {
   "name": "osborn-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Assistant CLI interactif en français pour simplifier Git et GitHub (publication, mise à jour, gestion des branches, OAuth Device Flow et détection de secrets).",
   "type": "module",
   "main": "./dist/cli/index.js",

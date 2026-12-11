@@ -79,7 +79,7 @@ describe('Interactive menu and welcome prompt definitions', () => {
   });
 
   it('reads current package version from package.json', () => {
-    expect(readAppVersion()).toBe('0.1.0');
+    expect(readAppVersion()).toBe('0.1.1');
   });
 });
 

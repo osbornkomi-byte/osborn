@@ -231,7 +231,7 @@ export class OctokitGitHubService implements GitHubService {
 
   public constructor(options: GitHubServiceOptions = {}) {
     this.requiredScopes = options.requiredScopes ?? GITHUB_REQUIRED_SCOPES;
-    const userAgent = options.userAgent ?? 'osborn-cli/0.1.0';
+    const userAgent = options.userAgent ?? 'osborn-cli/0.1.1';
     this.octokitFactory =
       options.octokitFactory ??
       ((token: string): OctokitClientLike =>

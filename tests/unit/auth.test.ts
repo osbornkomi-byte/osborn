@@ -8,6 +8,8 @@ import {
 } from '../../src/security/credential-manager.js';
 import {
   createAuthService,
+  DEFAULT_GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_ID_ENV_VAR,
   type FetchLike,
   type SleepLike,
 } from '../../src/services/auth.service.js';
@@ -520,5 +522,89 @@ describe('GitHubAuthService & GitHubService (12 required scenarios)', () => {
     ).rejects.toMatchObject({
       code: 'AUTH_POLL_LIMIT_REACHED',
     });
+  }, 5000);
+
+  it('13. uses the official built-in GitHub OAuth Client ID by default and supports developer env override without any Client Secret', async () => {
+    const previousEnvValue = process.env[GITHUB_CLIENT_ID_ENV_VAR];
+
+    try {
+      delete process.env[GITHUB_CLIENT_ID_ENV_VAR];
+
+      const capturedBodies: string[] = [];
+      const fetchMock: FetchLike = vi.fn(async (url, init) => {
+        capturedBodies.push(String(init?.body ?? ''));
+        if (String(url).includes('/login/device/code')) {
+          return createJsonResponse({
+            device_code: 'dev_default_id',
+            user_code: 'OSBN-2026',
+            verification_uri: 'https://github.com/login/device',
+            expires_in: 900,
+            interval: 5,
+          });
+        }
+        return createJsonResponse({
+          access_token: buildSyntheticToken('DefaultClientIdToken01'),
+          token_type: 'bearer',
+          scope: 'read:user repo',
+        });
+      });
+
+      const defaultService = createAuthService({
+        credentialManager: createCredentialManager({ adapter: createInMemoryKeyring() }),
+        fetchFn: fetchMock,
+        sleepFn: createInstantSleep(),
+      });
+
+      expect(defaultService.getClientId()).toBe(DEFAULT_GITHUB_CLIENT_ID);
+      expect(DEFAULT_GITHUB_CLIENT_ID).toBe('Ov23ctViDDJM30v1EzTN');
+
+      const deviceCode = await defaultService.requestDeviceCode();
+      expect(deviceCode.userCode).toBe('OSBN-2026');
+      await defaultService.pollForAccessToken(deviceCode);
+
+      expect(capturedBodies).toHaveLength(2);
+      for (const body of capturedBodies) {
+        expect(body).toContain(`client_id=${DEFAULT_GITHUB_CLIENT_ID}`);
+        expect(body).not.toContain('client_secret');
+      }
+
+      // Whitespace-only env var falls back to the built-in official Client ID
+      process.env[GITHUB_CLIENT_ID_ENV_VAR] = '   ';
+      expect(defaultService.getClientId()).toBe(DEFAULT_GITHUB_CLIENT_ID);
+
+      // Non-empty env var overrides the built-in default for developers/tests
+      process.env[GITHUB_CLIENT_ID_ENV_VAR] = 'dev-override-client-id';
+      expect(defaultService.getClientId()).toBe('dev-override-client-id');
+
+      // Explicit constructor clientId takes precedence over env var
+      const explicitService = createAuthService({
+        clientId: 'explicit-client-id',
+        credentialManager: createCredentialManager({ adapter: createInMemoryKeyring() }),
+      });
+      expect(explicitService.getClientId()).toBe('explicit-client-id');
+
+      // Explicit empty clientId rejects with AUTH_CLIENT_ID_MISSING without instructing end users to set an env var
+      const emptyOverrideService = createAuthService({
+        clientId: '',
+        credentialManager: createCredentialManager({ adapter: createInMemoryKeyring() }),
+      });
+      expect(emptyOverrideService.getClientId()).toBeUndefined();
+      await expect(emptyOverrideService.requestDeviceCode()).rejects.toMatchObject({
+        code: 'AUTH_CLIENT_ID_MISSING',
+      });
+      try {
+        await emptyOverrideService.requestDeviceCode();
+        expect.unreachable('Expected AUTH_CLIENT_ID_MISSING');
+      } catch (error: unknown) {
+        expect(error).toBeInstanceOf(OsbornError);
+        expect((error as OsbornError).message).not.toContain(GITHUB_CLIENT_ID_ENV_VAR);
+      }
+    } finally {
+      if (previousEnvValue === undefined) {
+        delete process.env[GITHUB_CLIENT_ID_ENV_VAR];
+      } else {
+        process.env[GITHUB_CLIENT_ID_ENV_VAR] = previousEnvValue;
+      }
+    }
   }, 5000);
 });

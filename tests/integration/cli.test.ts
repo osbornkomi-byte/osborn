@@ -88,7 +88,7 @@ describe('Compiled OSBORN CLI (non-TTY automated checks)', () => {
       const result = await runCompiledCli(['--version']);
 
       expect(result.code).toBe(0);
-      expect(result.stdout.trim()).toBe('0.1.0');
+      expect(result.stdout.trim()).toBe('0.1.1');
     },
     15000,
   );
@@ -113,7 +113,7 @@ describe('Compiled OSBORN CLI (non-TTY automated checks)', () => {
 
       expect(result.code).toBe(0);
       expect(result.stdout).toContain('OSBORN');
-      expect(result.stdout).toContain('v0.1.0');
+      expect(result.stdout).toContain('v0.1.1');
       expect(result.stdout).toContain('terminal interactif');
     },
     15000,

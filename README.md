@@ -6,7 +6,7 @@
 ╚██████╔╝███████║██████╔╝╚██████╔╝██║  ██║██║ ╚████║
  ╚═════╝ ╚══════╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
 
-YOUR GIT & GITHUB ASSISTANT — v0.1.0
+YOUR GIT & GITHUB ASSISTANT — v0.1.1
 Publish, manage and maintain your projects with confidence.
 ```
 
@@ -145,26 +145,13 @@ OSBORN analyse automatiquement votre répertoire courant (`process.cwd()`), affi
 
 ### 2. Authentification GitHub
 
-OSBORN utilise le protocole officiel **GitHub OAuth Device Flow** (via Octokit) :
+OSBORN utilise le protocole officiel **GitHub OAuth Device Flow** (via Octokit) avec son application OAuth GitHub publique dédiée (aucun Client Secret intégré, aucune variable d'environnement à configurer) :
 
-1. Enregistrez une **OAuth App** sur GitHub (*Settings → Developer settings → OAuth Apps → New OAuth App*) et activez **Enable Device Flow**.
-2. Définissez son Client ID public dans la variable d'environnement `OSBORN_GITHUB_CLIENT_ID` :
-
-**Windows PowerShell :**
-
-```powershell
-$env:OSBORN_GITHUB_CLIENT_ID = "votre_client_id_oauth"
-osborn auth
-```
-
-**macOS / Linux (bash / zsh) :**
-
-```bash
-export OSBORN_GITHUB_CLIENT_ID="votre_client_id_oauth"
-osborn auth
-```
-
+1. Lancez `osborn auth` (ou choisissez **Gérer mon compte GitHub** dans le menu principal de `osborn`).
+2. Sélectionnez **Connecter mon compte GitHub**.
 3. OSBORN affiche l'URL officielle de vérification GitHub et un code temporaire à saisir dans votre navigateur, vérifie votre identité et enregistre la session dans le trousseau sécurisé système (`@napi-rs/keyring`).
+
+> **Développeurs / tests** : la variable d'environnement optionnelle `OSBORN_GITHUB_CLIENT_ID` reste prise en charge pour surcharger le Client ID OAuth lors du développement ou des tests.
 
 #### Permissions (scopes) demandées
 
@@ -222,7 +209,7 @@ Pour signaler une vulnérabilité de sécurité, consultez [SECURITY.md](https:/
 
 - **Commande `osborn` introuvable après installation** : vérifiez que le dossier global npm (`npm prefix -g`) figure dans votre variable `PATH`, puis ouvrez un nouveau terminal.
 - **Version de Node.js insuffisante** : OSBORN nécessite **Node.js `>= 22.12.0`**. Vérifiez votre version avec `node -v`.
-- **`OSBORN_GITHUB_CLIENT_ID` manquant** : créez une OAuth App GitHub avec *Device Flow* activé et exportez son Client ID public dans `OSBORN_GITHUB_CLIENT_ID` avant d'exécuter `osborn auth`.
+- **Échec de la connexion GitHub (Device Flow)** : vérifiez votre accès réseau à `github.com` et relancez `osborn auth` si le code temporaire a expiré.
 - **Trousseau système indisponible** : sous Windows, vérifiez que *Windows Credential Manager* est actif ; sous Linux, assurez-vous qu'un service Secret Service (`gnome-keyring`, KWallet ou `keyutils`) est disponible et déverrouillé.
 - **Git non détecté** : installez Git et vérifiez que `git --version` fonctionne dans le même terminal.
 

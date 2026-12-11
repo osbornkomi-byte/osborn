@@ -19,6 +19,11 @@ import {
   type GitHubService,
 } from './github.service.js';
 
+/**
+ * Official public OAuth App Client ID for OSBORN (GitHub Device Flow enabled).
+ * Client IDs are public identifiers; no Client Secret is ever bundled or used.
+ */
+export const DEFAULT_GITHUB_CLIENT_ID = 'Ov23ctViDDJM30v1EzTN';
 export const GITHUB_CLIENT_ID_ENV_VAR = 'OSBORN_GITHUB_CLIENT_ID';
 export const GITHUB_DEVICE_CODE_URL = 'https://github.com/login/device/code';
 export const GITHUB_ACCESS_TOKEN_URL = 'https://github.com/login/oauth/access_token';
@@ -154,16 +159,25 @@ export class GitHubAuthService implements AuthService {
   }
 
   public getClientId(): string | undefined {
-    const raw = this.configuredClientId ?? process.env[GITHUB_CLIENT_ID_ENV_VAR];
-    const trimmed = raw?.trim();
-    return trimmed && trimmed.length > 0 ? trimmed : undefined;
+    if (this.configuredClientId !== undefined) {
+      const configured = this.configuredClientId.trim();
+      return configured.length > 0 ? configured : undefined;
+    }
+
+    const envOverride = process.env[GITHUB_CLIENT_ID_ENV_VAR]?.trim();
+    if (envOverride && envOverride.length > 0) {
+      return envOverride;
+    }
+
+    const fallback = DEFAULT_GITHUB_CLIENT_ID.trim();
+    return fallback.length > 0 ? fallback : undefined;
   }
 
   private requireClientId(): string {
     const clientId = this.getClientId();
     if (!clientId) {
       throw new OsbornError(
-        `Aucun Client ID OAuth GitHub n'est configuré. Définissez la variable d'environnement ${GITHUB_CLIENT_ID_ENV_VAR} avec le Client ID de votre application OAuth GitHub (Device Flow activé). Consultez README.md pour les étapes d'enregistrement.`,
+        "Aucun Client ID OAuth GitHub valide n'est disponible pour démarrer l'authentification.",
         'AUTH_CLIENT_ID_MISSING',
       );
     }
@@ -195,7 +209,7 @@ export class GitHubAuthService implements AuthService {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/x-www-form-urlencoded',
-          'User-Agent': 'osborn-cli/0.1.0',
+          'User-Agent': 'osborn-cli/0.1.1',
         },
         body: body.toString(),
         signal: options?.signal,
@@ -327,7 +341,7 @@ export class GitHubAuthService implements AuthService {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/x-www-form-urlencoded',
-            'User-Agent': 'osborn-cli/0.1.0',
+            'User-Agent': 'osborn-cli/0.1.1',
           },
           body: body.toString(),
           signal: options?.signal,
