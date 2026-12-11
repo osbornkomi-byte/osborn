@@ -6,7 +6,7 @@
   "main": "./dist/cli/index.js",
   "types": "./dist/cli/index.d.ts",
   "bin": {
-    "osborn": "./dist/cli/index.js"
+    "osborn": "dist/cli/index.js"
   },
   "files": [
     "dist",

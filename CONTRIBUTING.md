@@ -2,6 +2,8 @@
 
 Merci de l'intérêt que vous portez à **OSBORN** ! Les contributions, signalements de bugs et propositions d'amélioration sont les bienvenus.
 
+> **Vous souhaitez simplement utiliser OSBORN ?** Il n'est pas nécessaire de cloner ce dépôt : installez directement le package officiel via `npm install -g osborn-cli`. Ce guide concerne uniquement l'environnement de développement des contributeurs.
+
 ## 1. Prérequis
 
 - **Node.js `>= 22.12.0`** et **npm**
@@ -20,8 +22,10 @@ cd osborn
 ## 3. Installer les dépendances
 
 ```bash
-npm install
+npm ci
 ```
+
+*(Utilisez `npm install` uniquement si vous ajoutez ou mettez à jour une dépendance.)*
 
 ## 4. Lancer le projet en développement
 
@@ -41,12 +45,13 @@ npm start
 Avant toute proposition de modification, vérifiez que l'ensemble des contrôles passe sans erreur :
 
 ```bash
+npm run clean
 npm run build
 npm run typecheck
 npm test
 ```
 
-Vous pouvez aussi vérifier le contenu du package npm généré :
+Vous pouvez aussi vérifier le contenu du package npm `osborn-cli` généré :
 
 ```bash
 npm pack --dry-run
@@ -69,3 +74,4 @@ npm pack --dry-run
 - Aucune commande Git destructive automatique (`git push --force`, `git reset --hard`, `git clean -fd`, `git branch -D`).
 - Aucun token ou identifiant sensible dans le code, les fixtures, les logs ou les URLs Git.
 - Les tests automatisés doivent utiliser des mocks pour GitHub et des répertoires temporaires isolés pour Git.
+- Ne modifiez pas la version dans `package.json` et ne publiez pas sur npm depuis une Pull Request : les publications sont gérées par les mainteneurs.

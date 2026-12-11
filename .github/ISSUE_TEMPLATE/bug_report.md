@@ -21,7 +21,8 @@ Indiquez ce qui aurait dû se passer.
 
 ## Environnement
 
-- **Version d'OSBORN** : (ex. `0.1.0`)
+- **Version d'OSBORN** : (`osborn --version`, ex. `0.1.0`)
+- **Mode d'installation** : (`npm install -g osborn-cli` ou sources locales)
 - **Système d'exploitation** : (ex. Windows 11 / macOS / Ubuntu)
 - **Terminal** : (ex. Windows Terminal, PowerShell 5.1, PowerShell 7, bash)
 - **Version de Node.js** : (`node -v`)

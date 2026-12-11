@@ -4,7 +4,7 @@ La sécurité des identifiants GitHub, des dépôts locaux et de l'historique Gi
 
 ## Versions prises en charge
 
-| Version | Prise en charge sécurité |
+| Version (`osborn-cli`) | Prise en charge sécurité |
 | :--- | :--- |
 | `0.1.x` | Oui |
 
@@ -27,6 +27,6 @@ Merci d'inclure (en privé) :
 
 - **Authentification OAuth Device Flow** : aucun mot de passe GitHub ni Personal Access Token manuel n'est demandé.
 - **Stockage système natif** : les sessions OAuth sont stockées via `@napi-rs/keyring` (Windows Credential Manager, macOS Keychain, Linux Secret Service). Si le trousseau est indisponible, OSBORN refuse d'enregistrer le token en clair.
-- **Push HTTPS sécurisé (`GIT_ASKPASS`)** : les jetons ne sont jamais écrits dans `.git/config`, dans l'URL du remote, dans les arguments de commande Git ni dans un fichier temporaire.
+- **Push HTTPS sécurisé (`GIT_ASKPASS`)** : les jetons ne sont jamais écrits dans `.git/config`, dans l'URL du remote, dans les arguments de commande Git ni sur disque (le script auxiliaire `GIT_ASKPASS` lit le jeton uniquement depuis l'environnement du sous-processus et est supprimé immédiatement après l'opération).
 - **Détection locale des secrets** : analyse des fichiers sensibles (`.env`, clés privées, certificats, jetons) avant publication ou mise à jour, sans jamais afficher les valeurs détectées.
 - **Opérations Git non destructives** : aucun `git push --force`, `git reset --hard`, `git clean -fd` ni `git branch -D`.
