@@ -12,10 +12,13 @@ Publish, manage and maintain your projects with confidence.
 
 [![npm version](https://img.shields.io/npm/v/osborn-cli)](https://www.npmjs.com/package/osborn-cli)
 [![Node.js >= 22.12.0](https://img.shields.io/node/v/osborn-cli)](https://www.npmjs.com/package/osborn-cli)
+[![Documentation](https://img.shields.io/badge/Documentation-En%20ligne-2563EB)](https://osbornkomi-byte.github.io/osborn/)
 [![License: MIT](https://img.shields.io/github/license/osbornkomi-byte/osborn)](https://github.com/osbornkomi-byte/osborn/blob/main/LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-osbornkomi--byte%2Fosborn-181717?logo=github)](https://github.com/osbornkomi-byte/osborn)
 
 **OSBORN** est un assistant CLI interactif open source développé en TypeScript et Node.js. Il simplifie l'utilisation quotidienne de Git et GitHub grâce à une interface guidée en français directement dans votre terminal.
+
+**Documentation officielle :** https://osbornkomi-byte.github.io/osborn/
 
 ---
 
@@ -209,7 +212,7 @@ Pour signaler une vulnérabilité de sécurité, consultez [SECURITY.md](https:/
 
 - **Dépôt GitHub** : https://github.com/osbornkomi-byte/osborn
 - **Package npm (`osborn-cli`)** : https://www.npmjs.com/package/osborn-cli
-- **Documentation officielle** : site de documentation à venir
+- **Documentation officielle** : https://osbornkomi-byte.github.io/osborn/
 - **Issues et suggestions GitHub** : https://github.com/osbornkomi-byte/osborn/issues
 - **Guide de contribution** : [CONTRIBUTING.md](https://github.com/osbornkomi-byte/osborn/blob/main/CONTRIBUTING.md)
 - **Politique de sécurité** : [SECURITY.md](https://github.com/osbornkomi-byte/osborn/blob/main/SECURITY.md)
