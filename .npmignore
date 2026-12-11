@@ -1,5 +1,6 @@
-# Source and tests (only compiled dist/ is published)
+# Source, docs and tests (only compiled dist/ is published)
 src/
+docs/
 tests/
 coverage/
 .vitest/

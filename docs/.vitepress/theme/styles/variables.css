@@ -1,0 +1,62 @@
+/* OSBORN Documentation — Official Light-Only Design Tokens */
+:root {
+  color-scheme: light;
+
+  /* Official OSBORN Light Palette */
+  --osborn-bg: #F8FAFC;
+  --osborn-card: #FFFFFF;
+  --osborn-sidebar: #FFFFFF;
+  --osborn-text: #0F172A;
+  --osborn-text-muted: #64748B;
+  --osborn-border: #E2E8F0;
+  --osborn-primary: #2563EB;
+  --osborn-primary-hover: #1D4ED8;
+  --osborn-primary-soft: #EFF6FF;
+  --osborn-success: #16A34A;
+  --osborn-warning: #D97706;
+  --osborn-danger: #DC2626;
+  --osborn-code-bg: #FFFFFF;
+
+  /* VitePress Light Token Alignment */
+  --vp-c-bg: #F8FAFC;
+  --vp-c-bg-alt: #FFFFFF;
+  --vp-c-bg-elv: #FFFFFF;
+  --vp-c-bg-soft: #F1F5F9;
+
+  --vp-c-text-1: #0F172A;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #64748B;
+
+  --vp-c-divider: #E2E8F0;
+  --vp-c-border: #E2E8F0;
+  --vp-c-gutter: #E2E8F0;
+
+  --vp-c-brand-1: #2563EB;
+  --vp-c-brand-2: #1D4ED8;
+  --vp-c-brand-3: #1E40AF;
+  --vp-c-brand-soft: #EFF6FF;
+
+  --vp-code-bg: #F1F5F9;
+  --vp-code-color: #0F172A;
+  --vp-code-block-bg: #FFFFFF;
+  --vp-code-block-color: #0F172A;
+  --vp-code-tab-bg: #F8FAFC;
+  --vp-code-tab-text-color: #64748B;
+  --vp-code-tab-active-text-color: #0F172A;
+  --vp-code-copy-code-bg: #FFFFFF;
+  --vp-code-copy-code-hover-bg: #EFF6FF;
+  --vp-code-copy-code-border-color: #E2E8F0;
+  --vp-code-copy-code-hover-border-color: #BFDBFE;
+  --vp-code-copy-code-active-text: #16A34A;
+
+  --vp-local-search-bg: #FFFFFF;
+  --vp-local-search-result-bg: #F8FAFC;
+  --vp-local-search-result-border: #E2E8F0;
+  --vp-local-search-result-selected-bg: #EFF6FF;
+  --vp-local-search-result-selected-border: #2563EB;
+  --vp-local-search-highlight-bg: #EFF6FF;
+  --vp-local-search-highlight-text: #2563EB;
+
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

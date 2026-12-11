@@ -14,7 +14,7 @@ export default defineConfig({
       'tests/integration/**/*.test.ts',
       'tests/integration/**/*.spec.ts',
     ],
-    exclude: ['node_modules', 'dist'],
+    exclude: ['node_modules', 'dist', 'docs'],
     coverage: {
       reportsDirectory: './coverage',
       include: ['src/**/*.ts'],

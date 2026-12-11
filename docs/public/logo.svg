@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="OSBORN Logo">
+  <defs>
+    <linearGradient id="osborn-bg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="52%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="osborn-ring" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="50%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1120" stroke="url(#osborn-bg)" stroke-width="4" />
+  <circle cx="64" cy="64" r="30" stroke="url(#osborn-ring)" stroke-width="9" />
+  <path d="M44 46L34 64L44 82" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+  <path d="M84 46L94 64L84 82" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+  <circle cx="64" cy="52" r="5" fill="#22D3EE" />
+  <circle cx="64" cy="76" r="5" fill="#A78BFA" />
+  <path d="M64 57V71" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" />
+</svg>
