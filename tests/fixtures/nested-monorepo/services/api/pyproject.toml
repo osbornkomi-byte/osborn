@@ -1,0 +1,3 @@
+[project]
+name = "nested-api"
+dependencies = ["flask>=3.0.0"]

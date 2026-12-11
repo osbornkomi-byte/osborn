@@ -1,0 +1,32 @@
+# Source and tests (only compiled dist/ is published)
+src/
+tests/
+coverage/
+.vitest/
+
+# Development configuration
+tsconfig.json
+vitest.config.ts
+.gitignore
+.editorconfig
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+*.tsbuildinfo
+*.tgz
+
+# IDE, CI & OS files
+.vscode/
+.idea/
+.github/
+.DS_Store
+Thumbs.db

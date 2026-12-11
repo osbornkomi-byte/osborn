@@ -1,0 +1,6 @@
+{
+  "name": "nested-web-app",
+  "dependencies": {
+    "vue": "^3.5.0"
+  }
+}
