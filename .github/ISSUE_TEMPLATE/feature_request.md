@@ -5,6 +5,16 @@ title: "[Feature] "
 labels: enhancement
 ---
 
+## Domaine concerné
+
+- [ ] Analyse de projet / détecteurs
+- [ ] Authentification GitHub
+- [ ] Publication initiale (`osborn publish`)
+- [ ] Mise à jour (`osborn update`)
+- [ ] Gestion des branches (`osborn branches`)
+- [ ] Interface CLI / UX
+- [ ] Documentation
+
 ## Problème ou besoin
 
 Décrivez le besoin utilisateur ou la difficulté Git/GitHub que cette fonctionnalité résoudrait.

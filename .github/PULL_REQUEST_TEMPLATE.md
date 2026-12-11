@@ -15,9 +15,9 @@ Décrivez brièvement les modifications apportées et le problème résolu.
 - [ ] `npm run build` réussit sans erreur
 - [ ] `npm run typecheck` réussit sans erreur
 - [ ] `npm test` passe intégralement
-- [ ] Aucun secret, jeton ou fichier `.env` n'est inclus dans les changements
+- [ ] Aucun Client Secret, token GitHub ou fichier `.env` n'est inclus dans les changements
 - [ ] Aucune opération Git destructive n'a été introduite
-- [ ] La documentation (`README.md`, `CONTRIBUTING.md`, etc.) est à jour si nécessaire
+- [ ] La documentation (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, etc.) est à jour si nécessaire
 
 ## Notes pour la revue
 

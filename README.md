@@ -15,72 +15,76 @@ Publish, manage and maintain your projects with confidence.
 [![License: MIT](https://img.shields.io/github/license/osbornkomi-byte/osborn)](https://github.com/osbornkomi-byte/osborn/blob/main/LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-osbornkomi--byte%2Fosborn-181717?logo=github)](https://github.com/osbornkomi-byte/osborn)
 
-**OSBORN** est un outil CLI interactif open source développé en TypeScript et Node.js, conçu pour simplifier l'utilisation quotidienne de Git et GitHub grâce à une interface guidée en français directement dans le terminal.
+**OSBORN** est un assistant CLI interactif open source développé en TypeScript et Node.js. Il simplifie l'utilisation quotidienne de Git et GitHub grâce à une interface guidée en français directement dans votre terminal.
 
 ---
 
 ## Table des matières
 
-- [Pourquoi OSBORN ?](#pourquoi-osborn-)
-- [Fonctionnalités principales](#fonctionnalités-principales)
-- [Plateformes prises en charge](#plateformes-prises-en-charge)
+- [Présentation](#présentation)
+- [Fonctionnalités](#fonctionnalités)
+- [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Première utilisation](#première-utilisation)
+- [Authentification GitHub](#authentification-github)
 - [Commandes disponibles](#commandes-disponibles)
-- [Fonctionnement](#fonctionnement)
-  - [1. Analyse de projet](#1-analyse-de-projet)
-  - [2. Authentification GitHub](#2-authentification-github)
-  - [3. Première publication sur GitHub](#3-première-publication-sur-github)
-  - [4. Mise à jour d'un dépôt existant](#4-mise-à-jour-dun-dépôt-existant)
-  - [5. Gestion des branches Git](#5-gestion-des-branches-git)
-  - [6. Sécurité et protection Git](#6-sécurité-et-protection-git)
+- [Sécurité](#sécurité)
 - [Dépannage](#dépannage)
-- [Ressources](#ressources)
+- [Liens utiles](#liens-utiles)
+- [Configuration avancée (développeurs et tests)](#configuration-avancée-développeurs-et-tests)
 - [Contribution](#contribution)
 - [Licence](#licence)
 
 ---
 
-## Pourquoi OSBORN ?
+## Présentation
 
-Utiliser Git et GitHub en ligne de commande demande souvent de mémoriser de nombreuses syntaxes, de gérer des identifiants d'authentification et d'éviter des erreurs coûteuses : publication accidentelle d'un fichier `.env`, écrasement d'un historique distant, perte de modifications locales ou suppression involontaire d'une branche.
+Utiliser Git et GitHub en ligne de commande impose souvent de mémoriser de nombreuses syntaxes, de gérer manuellement des identifiants d'authentification et de s'exposer à des erreurs coûteuses : publication accidentelle d'un fichier `.env`, écrasement d'un historique distant, perte de modifications locales ou suppression involontaire d'une branche.
 
-OSBORN remplace ces opérations manuelles par un parcours clair et progressif qui :
+**OSBORN** résout ces difficultés en proposant un parcours clair, vérifié et guidé de bout en bout.
 
-- analyse automatiquement votre répertoire avant toute action critique ;
-- vérifie la présence de secrets potentiels avant chaque commit ou push ;
-- demande une confirmation explicite avant chaque opération modifiant votre dépôt local ou GitHub ;
-- exclut par conception les commandes Git destructrices.
+### Public cible
 
----
+- **Développeurs souhaitant gagner du temps** sur la publication, la synchronisation et la gestion quotidienne de leurs dépôts GitHub.
+- **Étudiants, freelances et créateurs de projets** qui veulent publier proprement leur code sans mémoriser toutes les commandes Git.
+- **Équipes et mainteneurs** attachés à des garde-fous locaux contre les fuites de secrets et les commandes Git destructrices.
 
-## Fonctionnalités principales
+### Plateformes prises en charge
 
-- **Analyse automatique de projet** : identifie le projet, les technologies et frameworks, l'état Git réel (branche, fichiers modifiés/non suivis, remotes) et les fichiers potentiellement sensibles, sans rien modifier.
-- **Authentification GitHub via OAuth Device Flow** : connexion guidée depuis le navigateur, sans mot de passe ni Personal Access Token saisi à la main, avec stockage dans le trousseau sécurisé du système d'exploitation.
-- **Première publication sur GitHub** : parcours complet incluant détection de secrets, préparation non destructive de `.gitignore`, initialisation Git ciblée, premier commit confirmé, création du dépôt personnel (public ou privé) et push sécurisé.
-- **Mise à jour d'un projet existant** : inspection des fichiers modifiés, ajoutés, supprimés ou renommés, aperçu du diff filtré, détection des divergences distantes avant push et synchronisation non destructive.
-- **Gestion complète des branches** : consultation des branches locales, distantes et non fusionnées, création, basculement protégé, fusion avec détection des conflits, suppression sécurisée et publication sur GitHub.
-
----
-
-## Plateformes prises en charge
-
-- **Windows** : Windows Terminal, PowerShell 5.1, PowerShell 7+ (stockage des identifiants via *Windows Credential Manager*)
-- **macOS** : Terminal / iTerm2 / zsh / bash (stockage via *macOS Keychain*)
+- **Windows** : Windows Terminal, PowerShell 5.1, PowerShell 7+ (*Windows Credential Manager*)
+- **macOS** : Terminal, iTerm2, zsh, bash (*macOS Keychain*)
 - **Linux** : terminaux POSIX avec trousseau *Secret Service* (`gnome-keyring`, KWallet) ou `keyutils`
+
+---
+
+## Fonctionnalités
+
+- **Analyse automatique des projets** : inspecte le répertoire courant (`process.cwd()`) pour identifier le projet, sa structure, les dossiers volumineux (`node_modules`, `dist`, etc.), les projets imbriqués et l'état Git réel, sans jamais modifier aucun fichier ni exécuter les scripts du projet.
+- **Détection des technologies et frameworks** : reconnaît notamment React, Next.js, Vite, Vue.js, Nuxt, Angular, Svelte, SvelteKit, Astro, Express, NestJS, Node.js, TypeScript, Django, Flask, FastAPI, Streamlit, Python, Laravel/PHP, Spring Boot/Java, Go, Rust et Ruby on Rails.
+- **Détection des secrets et informations sensibles** : repère localement les fichiers `.env`, clés privées, certificats et motifs de jetons ou mots de passe avant toute publication ou mise à jour, sans jamais afficher leur contenu.
+- **Authentification GitHub sécurisée** : connexion directe via **GitHub OAuth Device Flow** avec l'application OAuth officielle d'OSBORN intégrée, sans configuration manuelle et avec stockage natif dans le trousseau système (`@napi-rs/keyring`).
+- **Publication initiale d'un projet sur GitHub** : vérifie la sécurité, prépare un `.gitignore` de manière non destructive, initialise Git sur le dossier exact si besoin, crée le premier commit confirmé, crée le dépôt personnel (public ou privé) sur GitHub et pousse le projet en HTTPS sécurisé.
+- **Mise à jour d'un dépôt existant** : affiche un résumé clair des fichiers modifiés, ajoutés, supprimés et renommés, propose un aperçu du diff filtré, détecte les divergences avec le dépôt distant avant le push et propose une synchronisation non destructive.
+- **Gestion complète des branches Git** : consulte les branches locales, distantes et non fusionnées, crée des branches, bascule en protégeant les modifications locales, fusionne avec détection des conflits, supprime de manière sécurisée (`git branch -d` uniquement, en protégeant la branche active et la branche par défaut) et publie les branches sur GitHub.
+- **Interface interactive en terminal** : menus navigables aux flèches directionnelles (`↑` / `↓`), validation par `Entrée`, retours fluides et annulation propre via `Ctrl+C`.
+- **Logo, messages et affichage professionnels** : bannière ASCII OSBORN adaptative à la largeur du terminal, tableau de bord réel (`SYSTEM STATUS` et `PROJECT INFORMATION`), indicateurs de progression discrets et messages uniformisés (`[✓]`, `[i]`, `[!]`, `[✗]`, `[↩]`).
+
+---
+
+## Prérequis
+
+- **Node.js `>= 22.12.0`** et **npm**
+- **Git** installé et accessible dans le `PATH`
+- Un **gestionnaire d'identifiants système actif** :
+  - **Windows** : Windows Credential Manager
+  - **macOS** : macOS Keychain
+  - **Linux** : Secret Service (`gnome-keyring`, KWallet) ou `keyutils`
 
 ---
 
 ## Installation
 
-### Prérequis
-
-- **Node.js `>= 22.12.0`** et **npm**
-- **Git** installé et accessible dans le `PATH`
-- Un **trousseau sécurisé système** actif (Windows Credential Manager, macOS Keychain ou Linux Secret Service)
-
-### Installation globale via npm
+Installez OSBORN globalement depuis npm :
 
 ```bash
 npm install -g osborn-cli
@@ -88,7 +92,7 @@ npm install -g osborn-cli
 
 La commande globale exposée est **`osborn`**. Aucun clonage du dépôt GitHub n'est nécessaire pour utiliser OSBORN.
 
-### Désinstallation
+Pour désinstaller OSBORN :
 
 ```bash
 npm uninstall -g osborn-cli
@@ -98,23 +102,60 @@ npm uninstall -g osborn-cli
 
 ## Première utilisation
 
-Vérifiez l'installation et affichez les commandes disponibles :
+1. Ouvrez un terminal dans le dossier de votre projet.
+2. Exécutez :
+
+```bash
+osborn
+```
+
+3. Choisissez l'action souhaitée dans le menu principal interactif (analyse, première publication, mise à jour, gestion des branches, compte GitHub).
+4. Connectez votre compte GitHub lorsque cela est demandé.
+5. Suivez les instructions interactives et confirmez chaque opération critique.
+
+Vous pouvez également vérifier rapidement votre installation à tout moment :
 
 ```bash
 osborn --version
 osborn --help
 ```
 
-Déplacez-vous ensuite dans le dossier de n'importe quel projet et lancez OSBORN :
+---
 
-```bash
-osborn
+## Authentification GitHub
+
+À partir de la version **`0.1.1`**, l'authentification GitHub fonctionne immédiatement, sans aucune configuration préalable :
+
+- OSBORN possède sa **propre application OAuth GitHub officielle**.
+- Le **Client ID public officiel** est directement intégré au package `osborn-cli`.
+- La connexion repose sur le protocole officiel **GitHub Device Flow** (via Octokit).
+- Vous n'avez **pas besoin de créer une application OAuth GitHub**.
+- Vous n'avez **pas besoin de fournir de Client ID**.
+- Vous n'avez **pas besoin de définir `OSBORN_GITHUB_CLIENT_ID`**.
+- **Aucun Client Secret** n'est demandé à l'utilisateur ni embarqué dans le package.
+
+### Parcours de connexion
+
+```text
+osborn → Gérer mon compte GitHub (ou `osborn auth`) → Connecter mon compte GitHub → Code de vérification → Autorisation sur GitHub
 ```
 
-OSBORN analyse automatiquement votre répertoire courant (`process.cwd()`), affiche son tableau de bord (`SYSTEM STATUS` et `PROJECT INFORMATION`), puis ouvre le menu principal interactif :
+1. Lancez `osborn` puis choisissez **Gérer mon compte GitHub** (ou exécutez directement `osborn auth`).
+2. Sélectionnez **Connecter mon compte GitHub**.
+3. OSBORN affiche l'URL officielle GitHub (https://github.com/login/device) et un code temporaire.
+4. Ouvrez cette adresse dans votre navigateur, saisissez le code et validez l'autorisation.
+5. OSBORN confirme votre identité et enregistre automatiquement votre session dans le trousseau sécurisé du système.
 
-- Navigation au clavier avec les flèches `↑` / `↓` et `Entrée`.
-- Annulation ou sortie propre à tout moment avec `Ctrl+C`.
+### Permissions (scopes) demandées
+
+| Scope | Rôle |
+| :--- | :--- |
+| `read:user` | Identifier votre compte GitHub connecté et consulter les informations publiques du profil. |
+| `repo` | Créer vos dépôts personnels (publics ou privés) et pousser vos commits et branches sur GitHub. |
+
+### Déconnexion
+
+Lancez `osborn auth` puis choisissez **Se déconnecter** : la session est supprimée du trousseau système sans modifier ni supprimer aucun dépôt local ou distant.
 
 ---
 
@@ -122,84 +163,33 @@ OSBORN analyse automatiquement votre répertoire courant (`process.cwd()`), affi
 
 | Commande | Options | Description |
 | :--- | :--- | :--- |
-| `osborn` | `-V, --version`<br>`-h, --help` | Lance l'écran d'accueil et le menu principal interactif dans le répertoire courant. |
-| `osborn start` | `-h, --help` | Démarre l'interface interactive OSBORN (équivalent à `osborn`). |
-| `osborn analyze [path]` | `-h, --help` | Analyse le projet du répertoire courant (ou du chemin `[path]`) sans modifier aucun fichier. |
-| `osborn auth` | `-s, --status`<br>`-h, --help` | Ouvre la gestion interactive du compte GitHub (`--status` affiche uniquement l'état de connexion). |
+| `osborn` | `-V, --version`<br>`-h, --help` | Affiche l'écran d'accueil et ouvre le menu principal interactif dans le répertoire courant. |
+| `osborn start` | `-h, --help` | Démarre l'interface interactive OSBORN (équivalent explicite à `osborn`). |
+| `osborn analyze [path]` | `-h, --help` | Analyse le projet dans le répertoire courant (ou le chemin `[path]`) sans rien modifier. |
+| `osborn auth` | `-s, --status`<br>`-h, --help` | Gère votre compte GitHub (`--status` affiche uniquement l'état de connexion actuel). |
 | `osborn publish` | `-h, --help` | Lance le parcours guidé de première publication d'un projet local sur GitHub. |
-| `osborn update` | `-h, --help` | Lance le parcours guidé de mise à jour d'un projet déjà publié sur GitHub. |
-| `osborn branches` | `-l, --list`<br>`-h, --help` | Ouvre le gestionnaire interactif des branches Git (`--list` affiche uniquement la liste des branches locales et distantes). |
+| `osborn update` | `-h, --help` | Lance le parcours guidé de mise à jour d'un projet existant sur GitHub. |
+| `osborn branches` | `-l, --list`<br>`-h, --help` | Ouvre le gestionnaire interactif des branches Git (`--list` affiche uniquement les branches locales et distantes). |
+
+Exemples rapides :
+
+```bash
+osborn --version
+osborn --help
+osborn analyze
+osborn auth --status
+osborn branches --list
+```
 
 ---
 
-## Fonctionnement
+## Sécurité
 
-### 1. Analyse de projet
-
-`osborn analyze [path]` coordonne quatre détecteurs locaux (sans exécuter aucun script du projet et sans requête réseau) :
-
-- **Projet** : identifie le répertoire, les fichiers de configuration (`package.json`, `pyproject.toml`, `requirements.txt`, `Cargo.toml`, `go.mod`, `pom.xml`, `composer.json`, `Gemfile`, `index.html`, `README.md`), les dossiers volumineux (`node_modules`, `dist`, etc.) et d'éventuels projets imbriqués.
-- **Technologies** : détecte notamment React, Next.js, Vite, Vue.js, Nuxt, Angular, Svelte, SvelteKit, Astro, Express, NestJS, Node.js, TypeScript, Django, Flask, FastAPI, Streamlit, Python, Laravel/PHP, Spring Boot/Java, Go, Rust et Ruby on Rails.
-- **Git** : vérifie la disponibilité de Git, l'état d'initialisation, la branche courante, les commits locaux, les fichiers modifiés/non suivis/supprimés et les remotes (avec masquage automatique des éventuels identifiants dans les URLs).
-- **Secrets** : recherche les fichiers `.env`, clés privées, certificats et motifs de jetons/mots de passe sans jamais afficher leurs valeurs.
-
-### 2. Authentification GitHub
-
-OSBORN utilise le protocole officiel **GitHub OAuth Device Flow** (via Octokit) avec son application OAuth GitHub publique dédiée (aucun Client Secret intégré, aucune variable d'environnement à configurer) :
-
-1. Lancez `osborn auth` (ou choisissez **Gérer mon compte GitHub** dans le menu principal de `osborn`).
-2. Sélectionnez **Connecter mon compte GitHub**.
-3. OSBORN affiche l'URL officielle de vérification GitHub et un code temporaire à saisir dans votre navigateur, vérifie votre identité et enregistre la session dans le trousseau sécurisé système (`@napi-rs/keyring`).
-
-> **Développeurs / tests** : la variable d'environnement optionnelle `OSBORN_GITHUB_CLIENT_ID` reste prise en charge pour surcharger le Client ID OAuth lors du développement ou des tests.
-
-#### Permissions (scopes) demandées
-
-| Scope | Rôle |
-| :--- | :--- |
-| `read:user` | Identifier le compte connecté et consulter le profil public. |
-| `repo` | Créer des dépôts personnels (publics ou privés) et pousser vos commits et branches. |
-
-Pour vous déconnecter, lancez `osborn auth` puis choisissez **Se déconnecter** : les identifiants sont supprimés du trousseau système sans toucher à vos dépôts locaux ou GitHub.
-
-### 3. Première publication sur GitHub
-
-`osborn publish` vous guide étape par étape :
-
-1. Vérification de la session GitHub active et des permissions requises.
-2. Analyse complète du projet local et confirmation.
-3. Contrôle de sécurité contre les secrets (blocage si un fichier sensible serait publié ; alerte explicite si un fichier sensible est déjà suivi par Git).
-4. Configuration interactive du dépôt GitHub (nom validé, description facultative, visibilité publique ou privée).
-5. Préparation locale de Git : initialisation ciblée si nécessaire (branche `main`), proposition non destructive d'ajouts au `.gitignore` existant, puis création confirmée du premier commit.
-6. Création du dépôt personnel sur GitHub (sans écraser un dépôt existant) et push sécurisé sur `origin`.
-
-### 4. Mise à jour d'un dépôt existant
-
-`osborn update` vérifie l'état réel de votre dépôt local et du dépôt distant :
-
-- Résume les fichiers modifiés, nouveaux, supprimés et renommés, ainsi que les commits locaux en attente.
-- Permet de consulter un aperçu du diff tout en filtrant les fichiers sensibles.
-- Re-vérifie l'absence de secrets avant le commit.
-- Propose un message de commit modifiable (ou suggéré) et interdit les commits vides.
-- Vérifie les divergences avec le dépôt distant avant le push et propose une récupération non destructive sur consentement explicite en cas de commits distants absents localement.
-
-### 5. Gestion des branches Git
-
-`osborn branches` (et `osborn branches --list`) permet de :
-
-- lister les branches locales, distantes, la branche active, la branche par défaut et les branches contenant des commits non fusionnés ;
-- créer une branche à partir d'une branche de départ existante avec validation du nom ;
-- changer de branche uniquement si aucune modification locale ne risque d'être perdue ;
-- fusionner deux branches avec détection des conflits (sans jamais écraser ni choisir automatiquement une version) ;
-- supprimer une branche locale déjà fusionnée (`git branch -d` uniquement, en protégeant la branche active et la branche par défaut) ou une branche distante sur confirmation explicite ;
-- publier une branche locale sur GitHub et suivre une branche distante.
-
-### 6. Sécurité et protection Git
-
-- **Zéro secret en clair** : le jeton OAuth est stocké uniquement dans le trousseau sécurisé natif (`@napi-rs/keyring`). Si celui-ci est indisponible, OSBORN refuse d'écrire le jeton dans un fichier.
-- **Push et fetch HTTPS via `GIT_ASKPASS` éphémère** : le jeton n'est jamais enregistré dans `.git/config`, dans l'URL du remote, dans les arguments des commandes Git ni dans les logs. Le script auxiliaire temporaire lit le jeton depuis l'environnement du sous-processus et est supprimé immédiatement après l'opération.
-- **Détection locale des secrets** : analyse les fichiers sensibles sans jamais exposer leur contenu et sans envoyer de code à un service tiers.
-- **Respect de l'historique Git** : aucune opération destructive automatique (`git push --force`, `git reset --hard`, `git clean -fd`, `git branch -D`).
+- **Gestion sécurisée des identifiants** : les sessions GitHub sont stockées exclusivement dans le gestionnaire d'identifiants natif du système d'exploitation via `@napi-rs/keyring` (Windows Credential Manager, macOS Keychain, Linux Secret Service). Si le trousseau est indisponible, OSBORN refuse d'écrire le jeton en clair sur disque.
+- **Absence totale de Client Secret** : seul le Client ID public officiel du Device Flow est intégré ; aucun Client Secret ni jeton personnel n'est inclus dans le code source ou dans le package npm.
+- **Protection contre l'exposition des tokens** : les opérations Git HTTPS (`push`, `fetch`, `pull`) utilisent un mécanisme `GIT_ASKPASS` éphémère qui lit le jeton depuis l'environnement du sous-processus et supprime le script auxiliaire immédiatement après l'opération. Le token n'apparaît jamais dans `.git/config`, dans l'URL du remote, dans les arguments des commandes Git ni dans les logs.
+- **Détection locale des secrets** : scanne les fichiers `.env`, clés privées, certificats et motifs sensibles avant publication ou mise à jour, sans afficher leur valeur ni transmettre de fichiers à un service externe.
+- **Opérations Git non destructives** : aucune commande destructive automatique (`git push --force`, `git reset --hard`, `git clean -fd`, `git branch -D`).
 
 Pour signaler une vulnérabilité de sécurité, consultez [SECURITY.md](https://github.com/osbornkomi-byte/osborn/blob/main/SECURITY.md).
 
@@ -207,29 +197,45 @@ Pour signaler une vulnérabilité de sécurité, consultez [SECURITY.md](https:/
 
 ## Dépannage
 
-- **Commande `osborn` introuvable après installation** : vérifiez que le dossier global npm (`npm prefix -g`) figure dans votre variable `PATH`, puis ouvrez un nouveau terminal.
+- **Commande `osborn` introuvable après installation** : vérifiez que le dossier global npm (`npm prefix -g`) figure dans votre `PATH`, puis ouvrez un nouveau terminal.
 - **Version de Node.js insuffisante** : OSBORN nécessite **Node.js `>= 22.12.0`**. Vérifiez votre version avec `node -v`.
-- **Échec de la connexion GitHub (Device Flow)** : vérifiez votre accès réseau à `github.com` et relancez `osborn auth` si le code temporaire a expiré.
-- **Trousseau système indisponible** : sous Windows, vérifiez que *Windows Credential Manager* est actif ; sous Linux, assurez-vous qu'un service Secret Service (`gnome-keyring`, KWallet ou `keyutils`) est disponible et déverrouillé.
-- **Git non détecté** : installez Git et vérifiez que `git --version` fonctionne dans le même terminal.
+- **Échec de la connexion GitHub (Device Flow)** : vérifiez votre connexion Internet vers `github.com` et relancez `osborn auth` si le code temporaire a expiré.
+- **Trousseau système indisponible** : vérifiez que *Windows Credential Manager* (Windows), *Keychain* (macOS) ou un service *Secret Service* / `keyutils` (Linux) est actif et déverrouillé.
+- **Git non détecté** : installez Git et vérifiez que `git --version` répond dans le même terminal.
 
 ---
 
-## Ressources
+## Liens utiles
 
-- **Package npm** : https://www.npmjs.com/package/osborn-cli
 - **Dépôt GitHub** : https://github.com/osbornkomi-byte/osborn
-- **Signaler un bug ou proposer une idée** : https://github.com/osbornkomi-byte/osborn/issues
+- **Package npm (`osborn-cli`)** : https://www.npmjs.com/package/osborn-cli
+- **Documentation officielle** : site de documentation à venir
+- **Issues et suggestions GitHub** : https://github.com/osbornkomi-byte/osborn/issues
 - **Guide de contribution** : [CONTRIBUTING.md](https://github.com/osbornkomi-byte/osborn/blob/main/CONTRIBUTING.md)
 - **Politique de sécurité** : [SECURITY.md](https://github.com/osbornkomi-byte/osborn/blob/main/SECURITY.md)
 
 ---
 
+## Configuration avancée (développeurs et tests)
+
+Cette option est **exclusivement destinée aux développeurs et contributeurs** souhaitant tester OSBORN avec une autre application OAuth GitHub de test. Les utilisateurs d'OSBORN n'ont jamais besoin de la configurer.
+
+La variable d'environnement optionnelle `OSBORN_GITHUB_CLIENT_ID` permet de surcharger temporairement le Client ID officiel intégré :
+
+```bash
+# Exemple uniquement pour les tests de développement
+OSBORN_GITHUB_CLIENT_ID="votre_client_id_de_test" osborn auth
+```
+
+Si cette variable n'est pas définie (ou vide), OSBORN utilise automatiquement son Client ID OAuth officiel intégré.
+
+---
+
 ## Contribution
 
-Pour simplement **utiliser** OSBORN, installez le package globalement via `npm install -g osborn-cli`.
+Pour utiliser OSBORN, installez simplement le package global avec `npm install -g osborn-cli`.
 
-Si vous souhaitez **contribuer au code source** (corrections, nouvelles fonctionnalités, tests ou documentation), consultez [CONTRIBUTING.md](https://github.com/osbornkomi-byte/osborn/blob/main/CONTRIBUTING.md) pour configurer l'environnement de développement local (`npm ci`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm test`).
+Pour contribuer au code source, aux tests ou à la documentation, consultez le guide complet dans [CONTRIBUTING.md](https://github.com/osbornkomi-byte/osborn/blob/main/CONTRIBUTING.md).
 
 ---
 

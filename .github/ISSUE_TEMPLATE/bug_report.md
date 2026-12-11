@@ -9,6 +9,18 @@ labels: bug
 
 Décrivez clairement le bug rencontré.
 
+## Commande ou parcours concerné
+
+Cochez la ou les zones concernées :
+
+- [ ] Menu principal (`osborn` / `osborn start`)
+- [ ] Analyse de projet (`osborn analyze`)
+- [ ] Authentification GitHub (`osborn auth` / `osborn auth --status`)
+- [ ] Première publication (`osborn publish`)
+- [ ] Mise à jour d'un dépôt (`osborn update`)
+- [ ] Gestion des branches (`osborn branches` / `osborn branches --list`)
+- [ ] Installation / packaging npm (`osborn-cli`)
+
 ## Étapes pour reproduire
 
 1. Lancez `...`
@@ -21,16 +33,16 @@ Indiquez ce qui aurait dû se passer.
 
 ## Environnement
 
-- **Version d'OSBORN** : (`osborn --version`, ex. `0.1.0`)
+- **Version d'OSBORN** : (`osborn --version`, ex. `0.1.1`)
 - **Mode d'installation** : (`npm install -g osborn-cli` ou sources locales)
 - **Système d'exploitation** : (ex. Windows 11 / macOS / Ubuntu)
-- **Terminal** : (ex. Windows Terminal, PowerShell 5.1, PowerShell 7, bash)
-- **Version de Node.js** : (`node -v`)
+- **Terminal** : (ex. Windows Terminal, PowerShell 5.1, PowerShell 7, bash, zsh)
+- **Version de Node.js** : (`node -v`, requis `>= 22.12.0`)
 - **Version de Git** : (`git --version`)
 
 ## Journaux / sortie console
 
-> **Sécurité** : assurez-vous de ne coller aucun jeton GitHub, mot de passe ou contenu de fichier `.env`.
+> **Sécurité** : ne collez **jamais** de token GitHub, de Client Secret, de mot de passe ou de contenu de fichier `.env`.
 
 ```text
 Collez ici le message d'erreur ou la sortie pertinente.
